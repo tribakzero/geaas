@@ -16,13 +16,17 @@ import {
   StyledInput,
   StyledBlockInput,
   StyledLink,
-  StyledFooter,
+
 } from './Styles';
 
-const ghostWithFace = `${process.env.PUBLIC_URL}/ghost.png`;
-const facelessGhost = `${process.env.PUBLIC_URL}/faceless.png`;
 
-const App = () => {
+const ghostWithFace = "/ghost.png";
+const facelessGhost = "/faceless.png";
+
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
+interface AppProps {}
+
+const App: React.FC<AppProps> = () => {
   const width = 160;
   const height = 160;
   const [ghost, setGhost] = useState<HTMLImageElement | null>(null);
@@ -64,10 +68,23 @@ const App = () => {
       <StyledAppWrapper grayscale={grayscale}>
         <StyledContentWrapper>
           <StyledHeader>
-            <StyledTitle>GEAAS</StyledTitle>
+            <StyledTitle data-testid="application-title">GEAAS-V2</StyledTitle>
             <StyledSubtitle>
               <Emoji symbol="👻" label="ghost" /> Ghost Emoji As A Service
             </StyledSubtitle>
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+            }}>
+              Version 2.0.0 - This project is a fork of the original GEAAS project by tribakzero.
+              <span>
+              GitHub: <StyledLink href="https://github.com/tribakzero/geaas">tribakzero/geeas</StyledLink>
+              </span>
+
+            </div>
           </StyledHeader>
           <Canvas
             width={width}
@@ -145,9 +162,6 @@ const App = () => {
             </StyledFieldset>
           )}
         </StyledContentWrapper>
-        <StyledFooter>
-          GitHub: <StyledLink href="https://github.com/tribakzero/geaas">tribakzero/geeas</StyledLink>
-        </StyledFooter>
       </StyledAppWrapper>
     </>
   );
